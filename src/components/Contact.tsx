@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Mail, Phone, MapPin, Copy, Check, Clock, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Copy, Check, Clock, Loader2, AlertCircle } from 'lucide-react';
 
 // Web3Forms delivers each submission to the email address the access key was created with.
 // Get a free key at https://web3forms.com and put it in .env as PUBLIC_WEB3FORMS_KEY.
@@ -14,8 +14,8 @@ const MESSAGE_MAX = 2000;
 
 /* Soft filled input style (shared by inputs and textarea) */
 const inputCls =
-    'w-full rounded-xl bg-gray-100/80 border border-transparent px-4 py-3.5 text-gray-900 placeholder:text-gray-400 ' +
-    'hover:bg-gray-100 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 ' +
+    'w-full rounded-xl bg-gray-50 border border-gray-200/80 px-4 py-3.5 text-gray-900 placeholder:text-gray-400 ' +
+    'hover:border-gray-300 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 ' +
     'transition-[background-color,border-color,box-shadow] duration-200';
 
 const Label = ({ htmlFor, children, optional }: { htmlFor?: string; children: React.ReactNode; optional?: boolean }) => (
@@ -111,7 +111,7 @@ export default function Contact() {
             />
 
             <div className="container px-4 md:px-6 mx-auto relative">
-                <div className="py-24 lg:py-32 grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-24">
+                <div className="pt-24 lg:pt-32 pb-12 lg:pb-16 grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-24">
                     {/* ================= Left: heading + details ================= */}
                     <div className="lg:sticky lg:top-32 self-start">
                         <motion.div {...fadeUp()} className="inline-flex items-center gap-2 mb-6">
@@ -195,8 +195,16 @@ export default function Contact() {
                         </motion.div>
                     </div>
 
-                    {/* ================= Right: form ================= */}
-                    <motion.div {...fadeUp(0.1)}>
+                    {/* ================= Right: form card ================= */}
+                    <motion.div
+                        {...fadeUp(0.1)}
+                        className="relative self-start rounded-3xl bg-white border border-gray-200/80 shadow-[0_20px_60px_-15px_rgba(79,70,229,0.15)] p-6 sm:p-8 lg:p-10 overflow-hidden"
+                    >
+                        {/* gradient accent along the top edge */}
+                        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-pink-500" />
+                        {/* soft corner glow */}
+                        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-indigo-100/60 blur-3xl" />
+                        <div className="relative">
                         <AnimatePresence mode="wait">
                             {status === 'success' ? (
                                 <motion.div
@@ -205,7 +213,7 @@ export default function Contact() {
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0 }}
                                     transition={{ duration: 0.4 }}
-                                    className="min-h-[520px] flex flex-col justify-center"
+                                    className="min-h-[480px] flex flex-col justify-center"
                                     role="status"
                                 >
                                     <div className="relative w-16 h-16 mb-8">
@@ -239,6 +247,11 @@ export default function Contact() {
                                 >
                                     {/* Honeypot field: hidden from people, catches spam bots */}
                                     <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
+                                    <div className="pb-6 border-b border-gray-100">
+                                        <h3 className="text-xl md:text-2xl font-display font-bold text-gray-900 mb-1">Start a conversation</h3>
+                                        <p className="text-sm text-gray-500">A few details is all we need. We'll discuss the rest with you.</p>
+                                    </div>
 
                                     <div className="grid sm:grid-cols-2 gap-5">
                                         <div>
@@ -325,35 +338,26 @@ export default function Contact() {
                                         )}
                                     </AnimatePresence>
 
-                                    <div className="flex flex-col sm:flex-row sm:items-center gap-5 pt-2">
+                                    <div className="pt-2">
                                         <button
                                             type="submit"
                                             disabled={status === 'sending'}
-                                            className="group/btn relative self-start overflow-hidden inline-flex items-center gap-3 rounded-full bg-gray-900 pl-7 pr-2 py-2 text-base font-semibold text-white hover:bg-indigo-600 shadow-lg shadow-gray-900/10 hover:shadow-indigo-600/30 transition-[background-color,box-shadow] duration-300 disabled:opacity-80 disabled:cursor-wait"
+                                            className="group/btn relative w-full overflow-hidden flex items-center justify-center gap-3 rounded-full bg-gray-900 px-8 py-4 md:py-5 text-lg md:text-xl tracking-wide font-semibold text-white hover:bg-indigo-600 shadow-xl shadow-gray-900/15 hover:shadow-indigo-600/30 transition-[background-color,box-shadow] duration-300 disabled:opacity-80 disabled:cursor-wait"
                                         >
                                             <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                                            <span className="relative">{status === 'sending' ? 'Sending' : "Let's talk"}</span>
-                                            <span className="relative w-10 h-10 rounded-full bg-white text-gray-900 flex items-center justify-center">
-                                                {status === 'sending' ? (
-                                                    <Loader2 className="w-4 h-4 animate-spin" />
-                                                ) : (
-                                                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
-                                                )}
-                                            </span>
+                                            <span className="relative">{status === 'sending' ? 'Sending…' : "Let's talk"}</span>
+                                            {status === 'sending' && <Loader2 className="relative w-5 h-5 animate-spin" />}
                                         </button>
-                                        <p className="text-xs text-gray-400 max-w-xs leading-relaxed">
-                                            Your details stay private. See our{' '}
-                                            <a href="/privacy-policy" className="underline underline-offset-2 hover:text-gray-700">Privacy Policy</a>.
-                                        </p>
                                     </div>
                                 </motion.form>
                             )}
                         </AnimatePresence>
+                        </div>
                     </motion.div>
                 </div>
 
-<<<<<<< Updated upstream
-                <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-gray-500">
+                {/* ================= Footer ================= */}
+                <div className="py-8 md:py-10 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-gray-500">
                     <div className="flex flex-col sm:flex-row items-center gap-3">
                         <p>&copy; {new Date().getFullYear()} SynVoke. All rights reserved.</p>
                         <span className="hidden sm:inline text-gray-200">·</span>
@@ -361,11 +365,6 @@ export default function Contact() {
                             Acuitix – Secure Online Exams
                         </a>
                     </div>
-=======
-                {/* ================= Footer ================= */}
-                <div className="py-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-gray-500">
-                    <p>&copy; {new Date().getFullYear()} SynVoke. All rights reserved.</p>
->>>>>>> Stashed changes
                     <div className="flex gap-6">
                         <a href="/acuitix" className="hover:text-indigo-600 transition-colors">Our Products</a>
                         <a href="/privacy-policy" className="hover:text-indigo-600 transition-colors">Privacy Policy</a>
