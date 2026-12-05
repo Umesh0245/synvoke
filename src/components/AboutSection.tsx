@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Cpu, Fingerprint, Sparkles, Code2, ArrowRight } from 'lucide-react';
+import { TiltCard, Spotlight, BorderBeam } from './effects/CardEffects';
 
 export default function AboutSection() {
     const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const reduceMotion = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+    const imageY = useTransform(scrollYProgress, [0, 1], reduceMotion ? ['0%', '0%'] : ['-8%', '8%']);
 
     return (
-        <section id="about" className="py-32 bg-white relative overflow-hidden border-t border-gray-100">
+        <section ref={sectionRef} id="about" className="py-32 bg-white relative overflow-hidden border-t border-gray-100">
             {/* Elegant light mode background glows */}
             <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-50 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-pink-50 rounded-full blur-[100px] pointer-events-none" />
@@ -58,18 +63,22 @@ export default function AboutSection() {
                                 { icon: Cpu, title: "Deep Tech", desc: "Complex systems made simple.", color: "indigo" },
                                 { icon: Fingerprint, title: "Bespoke Design", desc: "Unique identity engineering.", color: "pink" }
                             ].map((feature, idx) => (
-                                <motion.div
+                                <TiltCard
                                     key={idx}
+                                    max={10}
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: 0.3 + idx * 0.1 }}
                                     onHoverStart={() => setHoveredCard(idx)}
                                     onHoverEnd={() => setHoveredCard(null)}
-                                    className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:border-indigo-100 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group cursor-pointer"
+                                    whileHover={{ y: -4 }}
+                                    className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:border-indigo-100 transition-[box-shadow,border-color] duration-300 relative overflow-hidden group cursor-pointer"
                                 >
+                                    <BorderBeam />
+                                    <Spotlight color="rgba(99, 102, 241, 0.10)" size={300} />
                                     <div className="relative z-10 flex flex-col gap-4">
-                                        <div className={`w-12 h-12 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center text-gray-400 group-hover:bg-${feature.color}-50 group-hover:text-${feature.color}-500 transition-colors`}>
+                                        <div className={`group-hover:rotate-[-8deg] group-hover:scale-110 w-12 h-12 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center text-gray-400 ${feature.color === 'pink' ? 'group-hover:bg-pink-50 group-hover:text-pink-500' : 'group-hover:bg-indigo-50 group-hover:text-indigo-500'} transition-all duration-300`}>
                                             <feature.icon className="w-6 h-6" />
                                         </div>
                                         <div>
@@ -77,8 +86,8 @@ export default function AboutSection() {
                                             <p className="text-sm text-gray-500 leading-relaxed">{feature.desc}</p>
                                         </div>
                                     </div>
-                                    <div className={`absolute -bottom-6 -right-6 w-24 h-24 bg-${feature.color}-50 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none`} />
-                                </motion.div>
+                                    <div className={`absolute -bottom-6 -right-6 w-24 h-24 ${feature.color === 'pink' ? 'bg-pink-50' : 'bg-indigo-50'} rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none`} />
+                                </TiltCard>
                             ))}
                         </div>
 
@@ -104,11 +113,14 @@ export default function AboutSection() {
                             transition={{ duration: 1, type: "spring", bounce: 0.4 }}
                             className="absolute w-full max-w-lg aspect-[4/5] bg-gray-900 rounded-[2rem] overflow-hidden shadow-2xl z-10 border-8 border-white group"
                         >
-                            <img
-                                src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=2088&auto=format&fit=crop"
-                                className="w-full h-full object-cover filter brightness-110 contrast-125 saturate-50 group-hover:scale-105 transition-all duration-1000"
-                                alt="Premium Tech Systems Architecture"
-                            />
+                            {/* Parallax: image drifts inside its frame while scrolling */}
+                            <motion.div style={{ y: imageY }} className="absolute inset-x-0 -top-[10%] h-[120%]">
+                                <img
+                                    src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=2088&auto=format&fit=crop"
+                                    className="w-full h-full object-cover filter brightness-110 contrast-125 saturate-50 group-hover:scale-105 transition-all duration-1000"
+                                    alt="Premium Tech Systems Architecture"
+                                />
+                            </motion.div>
                         </motion.div>
 
                         {/* Floating Metric Card */}

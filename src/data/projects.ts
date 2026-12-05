@@ -11,6 +11,7 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+<<<<<<< Updated upstream
         id: "acuitix",
         title: "Acuitix",
         category: "EdTech · Secure Exams",
@@ -19,6 +20,56 @@ export const projects: Project[] = [
         websiteLink: "https://acuitix.com",
         technologies: ["React", "Firebase", "Node.js", "WebRTC", "Socket.io", "AI Proctoring"],
         objectives: ["Deliver tamper-proof large-scale exam delivery", "AI-driven proctoring for absolute integrity", "Real-time synchronized results and analytics"]
+=======
+        id: "diligence.ai",
+        title: "Diligince.ai",
+        category: "Plant Operations Intelligence Platform",
+        desc: "Diligince.ai is an AI-powered B2B platform designed to transform industrial operations, procurement, and vendor management. Built for manufacturing and industrial enterprises, the platform connects plant teams, verified vendors, service providers, technical experts, and logistics partners through a centralized digital ecosystem. From maintenance requirements and approval workflows to RFQs, purchase orders, vendor evaluation, and work closure, Diligince.ai aims to simplify complex operational processes, improve transparency, and enable smarter, data-driven decisions.",
+        image: "/images/Diligince.ai.png",
+        websiteLink: "https://www.diligince.ai/",
+        technologies: ["React", "Next.js", "GPT-4 AI", "Tailwind CSS", "Node.js", "AWS BedRock"],
+        objectives: ["Digitize Industrial Workflows", "Automate Procurement Processes", "Enable AI-Assisted Decision-Making","Connect Industrial Stakeholders","Strengthen Vendor Management","Improve Operational Visibility"]
+    },
+    {
+        id: "clara-it-systems",
+        title: "Clara IT Systems",
+        category: "AI Platform",
+        desc: "An advanced arcade and marketplace of AI tools. Discover premium AI algorithms, read insightful blogs, and engage with a global developer community. Experience a robust platform offering specialized tools and learning resources for AI enthusiasts.",
+        image: "/images/Clara IT Systems.png",
+        websiteLink: "https://nexenatech-backend.web.app/",
+        technologies: ["React", "Next.js", "GPT-4 AI", "Tailwind CSS", "Node.js"],
+        objectives: ["Centralize cutting-edge AI utility", "Ensure an intuitive UX for prompt generation", "Create an automated marketplace for models"]
+    },
+    {
+        id: "nexenatechllc",
+        title: "Nexena Tech LLC",
+        category: "AI Platform",
+        desc: "An advanced arcade and marketplace of AI tools. Discover premium AI algorithms, read insightful blogs, and engage with a global developer community. Experience a robust platform offering specialized tools and learning resources for AI enthusiasts.",
+        image: "/images/Nexena Tech.png",
+        websiteLink: "https://nexenatechllc.com/",
+        technologies: ["React", "Next.js", "GPT-4 AI", "Tailwind CSS", "Node.js"],
+        objectives: ["Centralize cutting-edge AI utility", "Ensure an intuitive UX for prompt generation", "Create an automated marketplace for models"]
+    },
+    {
+        id: "eltasystems",
+        title: "Elta Systems",
+        category: "AI Platform",
+        desc: "An advanced arcade and marketplace of AI tools. Discover premium AI algorithms, read insightful blogs, and engage with a global developer community. Experience a robust platform offering specialized tools and learning resources for AI enthusiasts.",
+        image: "/images/ELTA Systems.png",
+        websiteLink: "https://www.eltasystems.com/",
+        technologies: ["React", "Next.js", "GPT-4 AI", "Tailwind CSS", "Node.js"],
+        objectives: ["Centralize cutting-edge AI utility", "Ensure an intuitive UX for prompt generation", "Create an automated marketplace for models"]
+    },
+    {
+        id: "acuitix",
+        title: "Acuitix a Secure Online Exam Portal",
+        category: "EdTech Platform",
+        desc: "A comprehensive assessment platform engineered for scale. It features dedicated, highly-secure student and admin interfaces for seamless exam creation, management, and real-time execution, ensuring absolute integrity and ease of use.",
+        image: "/images/exam_portal.png",
+        websiteLink: "https://acuitix.com/",
+        technologies: ["React", "Firebase", "Node.js", "WebRTC", "Socket.io"],
+        objectives: ["Architect lossless large-scale assessment delivery", "Maintain absolute proctoring security levels", "Real-time socket synchronized results"]
+>>>>>>> Stashed changes
     },
     {
         id: "ai-arcade",
@@ -31,6 +82,7 @@ export const projects: Project[] = [
         objectives: ["Centralize cutting-edge AI utility", "Ensure an intuitive UX for prompt generation", "Create an automated marketplace for models"]
     },
     {
+<<<<<<< Updated upstream
         id: "diligince",
         title: "Diligince.ai",
         category: "Industrial SaaS",
@@ -61,6 +113,8 @@ export const projects: Project[] = [
         objectives: ["Unify IT operations under one managed platform", "Reduce infrastructure overhead for SMBs", "Enable seamless cloud migration and governance"]
     },
     {
+=======
+>>>>>>> Stashed changes
         id: "playflux",
         title: "Playflux",
         category: "E-Commerce",

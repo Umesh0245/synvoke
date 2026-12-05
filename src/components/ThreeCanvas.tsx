@@ -97,6 +97,16 @@ const ParticleDataWave = () => {
 };
 
 export default function ThreeCanvas() {
+    // Pause the wave once the hero is scrolled past (it's hidden behind the content panel),
+    // so the browser isn't recalculating 9,800 particles every frame while the user scrolls.
+    const [running, setRunning] = React.useState(true);
+    React.useEffect(() => {
+        const update = () => setRunning(window.scrollY < window.innerHeight * 1.1);
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        return () => window.removeEventListener('scroll', update);
+    }, []);
+
     return (
         <div style={{
             position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
@@ -104,7 +114,7 @@ export default function ThreeCanvas() {
             // Clean gradient background 
             background: 'radial-gradient(ellipse at top, #ffffff 0%, #f4f6fc 100%)'
         }}>
-            <Canvas camera={{ position: [0, 4, 12], fov: 60 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+            <Canvas frameloop={running ? 'always' : 'never'} camera={{ position: [0, 4, 12], fov: 60 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
                 <ParticleDataWave />
             </Canvas>
         </div>

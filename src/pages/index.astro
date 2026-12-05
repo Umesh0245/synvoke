@@ -9,6 +9,8 @@ import Contact from "../components/Contact";
 import { SplashScreen } from "../components/SplashScreen"; // Import splash screen
 import AboutSection from "../components/AboutSection";
 import SDLCWorkflow from "../components/SDLCWorkflow";
+import ScrollProgress from "../components/ScrollProgress";
+import TechMarquee from "../components/TechMarquee";
 import "../styles/global.css";
 
 // Client-side execution for the React components
@@ -24,14 +26,16 @@ import "../styles/global.css";
     </div>
 
     <div class="relative z-10 w-full flex flex-col min-h-screen">
+        <ScrollProgress client:load />
         <Navbar client:load />
 
         <main className="flex-grow">
             <Hero client:load />
 
             <div
-                className="relative bg-white/50 backdrop-blur-3xl shadow-2xl shadow-gray-200/50 rounded-t-[3rem] border-t border-white/50 overflow-hidden mt-[-2rem] z-20"
+                className="relative bg-white/50 backdrop-blur-3xl shadow-2xl shadow-gray-200/50 rounded-t-[3rem] border-t border-white/50 overflow-clip mt-[-2rem] z-20"
             >
+                <TechMarquee client:visible />
                 <Services client:visible />
 
                 <AboutSection client:visible />
@@ -43,3 +47,18 @@ import "../styles/global.css";
         </main>
     </div>
 </Layout>
+
+<script>
+    // Momentum ("buttery") smooth scrolling for the homepage.
+    // Skipped for users who ask their OS to reduce motion.
+    import Lenis from "lenis";
+    import "lenis/dist/lenis.css";
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        new Lenis({
+            lerp: 0.1, // lower = smoother/floatier, higher = snappier
+            autoRaf: true,
+            anchors: true, // smooth-scroll in-page links like /#work, /#contact
+        });
+    }
+</script>

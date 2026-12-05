@@ -66,7 +66,7 @@ export default function CareersList() {
                 <div className="flex flex-col gap-6">
                     {jobs.map((job, index) => (
                         <motion.a
-                            href="mailto:contact.synvoke@gmail.com"
+                            href="mailto:contact@synvoke.tech"
                             key={job.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}

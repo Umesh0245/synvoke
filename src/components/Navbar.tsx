@@ -5,6 +5,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 const navLinks = [
     { name: 'Work', href: '/#work' },
     { name: 'Services', href: '/#services' },
+    { name: 'Products', href: '/products' },
     { name: 'About', href: '/#about' },
     { name: 'Marketplace', href: '/marketplace' },
     { name: 'Blog', href: '/blog' },
@@ -60,7 +61,7 @@ export default function Navbar() {
                 </a>
 
                 {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden lg:flex items-center gap-8">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
@@ -81,7 +82,7 @@ export default function Navbar() {
 
                 {/* Mobile Toggle */}
                 <button
-                    className="md:hidden z-50 p-2 text-gray-700 hover:bg-gray-100 rounded-full transition-colors"
+                    className="lg:hidden z-50 p-2 text-gray-700 hover:bg-gray-100 rounded-full transition-colors"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                     aria-label="Toggle menu"
                 >
@@ -96,7 +97,7 @@ export default function Navbar() {
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: '100%' }}
                             transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
-                            className="fixed inset-0 bg-white flex flex-col pt-24 px-8 md:hidden gap-6 z-40 overflow-y-auto"
+                            className="fixed inset-0 bg-white flex flex-col pt-24 px-8 lg:hidden gap-6 z-40 overflow-y-auto"
                         >
                             {navLinks.map((link) => (
                                 <a

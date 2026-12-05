@@ -1,8 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useTilt, BorderBeam } from './effects/CardEffects';
 import { Server, Layout, Terminal, ShieldCheck, ArrowRight, Activity, Cpu } from 'lucide-react';
 
+const Spotlight = ({ color }: { color: string }) => (
+    <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: `radial-gradient(450px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${color}, transparent 45%)` }}
+    />
+);
+
 export default function Services() {
+    // One cursor-tilt per card (bigger cards tilt less)
+    const tilts = [useTilt(5), useTilt(8), useTilt(8), useTilt(4)];
+
     return (
         <section id="services" className="py-24 bg-white relative z-20 overflow-hidden">
             {/* Ambient Background Glow */}
@@ -52,12 +64,18 @@ export default function Services() {
                     {/* Card 1: Enterprise Architecture (Wide Dark Card) */}
                     <motion.a
                         href="/services/architecture"
+                        style={tilts[0].style}
+                        onMouseMove={tilts[0].onMouseMove}
+                        onMouseLeave={tilts[0].onMouseLeave}
+                        whileHover={{ y: -6 }}
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.1 }}
-                        className="col-span-1 md:col-span-2 group p-6 lg:p-8 rounded-[1.5rem] bg-gray-950 border border-gray-900 hover:border-gray-800 transition-all duration-500 relative overflow-hidden flex flex-col justify-between shadow-xl cursor-pointer"
+                        className="col-span-1 md:col-span-2 group p-6 lg:p-8 rounded-[1.5rem] bg-gray-950 border border-gray-900 hover:border-gray-800 transition-[background-color,border-color,box-shadow] duration-500 relative overflow-hidden flex flex-col justify-between shadow-xl cursor-pointer"
                     >
+                        <BorderBeam from="#34d399" to="#6366f1" />
+                        <Spotlight color="rgba(52, 211, 153, 0.16)" />
                         {/* Internal Neon Glow */}
                         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-emerald-500/20 transition-colors duration-700 -translate-y-1/2 translate-x-1/2" />
 
@@ -79,12 +97,18 @@ export default function Services() {
                     {/* Card 2: UI/UX Engineering (Square Glass Card with Real-time Component Animation) */}
                     <motion.a
                         href="/services/ui-ux"
+                        style={tilts[1].style}
+                        onMouseMove={tilts[1].onMouseMove}
+                        onMouseLeave={tilts[1].onMouseLeave}
+                        whileHover={{ y: -6 }}
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.2 }}
-                        className="col-span-1 md:col-span-1 group p-6 lg:p-8 rounded-[1.5rem] bg-indigo-50/50 border border-indigo-100/50 hover:bg-white transition-all duration-500 shadow-sm hover:shadow-2xl hover:shadow-indigo-600/10 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+                        className="col-span-1 md:col-span-1 group p-6 lg:p-8 rounded-[1.5rem] bg-indigo-50/50 border border-indigo-100/50 hover:bg-white transition-[background-color,border-color,box-shadow] duration-500 shadow-sm hover:shadow-2xl hover:shadow-indigo-600/10 flex flex-col justify-between relative overflow-hidden cursor-pointer"
                     >
+                        <BorderBeam from="#6366f1" to="#ec4899" />
+                        <Spotlight color="rgba(99, 102, 241, 0.14)" />
                         {/* Real-time Cinematic UI Mockup Component */}
                         <div className="absolute -bottom-16 -right-16 md:-bottom-12 md:-right-12 w-[130%] sm:w-[110%] h-[220px] bg-[#0A0A0B] rounded-tl-2xl border-t border-l border-white/10 shadow-[0_-20px_60px_rgba(0,0,0,0.15)] flex p-5 gap-4 transform rotate-6 scale-[0.80] opacity-40 group-hover:opacity-100 group-hover:rotate-[-2deg] group-hover:scale-[0.9] group-hover:-translate-y-8 group-hover:-translate-x-8 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-0">
 
@@ -178,12 +202,18 @@ export default function Services() {
                     {/* Card 3: DevOps (Square Accent Card) */}
                     <motion.a
                         href="/services/devops"
+                        style={tilts[2].style}
+                        onMouseMove={tilts[2].onMouseMove}
+                        onMouseLeave={tilts[2].onMouseLeave}
+                        whileHover={{ y: -6 }}
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.3 }}
-                        className="col-span-1 md:col-span-1 group p-6 lg:p-8 rounded-[1.5rem] bg-indigo-600 border border-indigo-500 transition-all duration-500 shadow-lg shadow-indigo-600/30 hover:bg-indigo-700 flex flex-col justify-between relative overflow-hidden cursor-pointer"
+                        className="col-span-1 md:col-span-1 group p-6 lg:p-8 rounded-[1.5rem] bg-indigo-600 border border-indigo-500 transition-[background-color,border-color,box-shadow] duration-500 shadow-lg shadow-indigo-600/30 hover:bg-indigo-700 flex flex-col justify-between relative overflow-hidden cursor-pointer"
                     >
+                        <BorderBeam from="#ffffff" to="#c7d2fe" />
+                        <Spotlight color="rgba(255, 255, 255, 0.18)" />
                         {/* Deep accent glow */}
                         <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-indigo-500 rounded-full blur-[50px] pointer-events-none group-hover:bg-indigo-400 transition-colors duration-700" />
 
@@ -201,12 +231,18 @@ export default function Services() {
                     {/* Card 4: Security (Wide Light Card) */}
                     <motion.a
                         href="/services/security"
+                        style={tilts[3].style}
+                        onMouseMove={tilts[3].onMouseMove}
+                        onMouseLeave={tilts[3].onMouseLeave}
+                        whileHover={{ y: -6 }}
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.4 }}
-                        className="col-span-1 md:col-span-2 group p-6 lg:p-8 rounded-[1.5rem] bg-gray-50 border border-gray-200 hover:border-gray-300 transition-all duration-500 flex flex-col justify-between relative overflow-hidden shadow-sm hover:shadow-md cursor-pointer"
+                        className="col-span-1 md:col-span-2 group p-6 lg:p-8 rounded-[1.5rem] bg-gray-50 border border-gray-200 hover:border-gray-300 transition-[background-color,border-color,box-shadow] duration-500 flex flex-col justify-between relative overflow-hidden shadow-sm hover:shadow-md cursor-pointer"
                     >
+                        <BorderBeam from="#ec4899" to="#6366f1" />
+                        <Spotlight color="rgba(236, 72, 153, 0.10)" />
                         {/* Watermark Icon */}
                         <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 p-8 opacity-[0.03] group-hover:opacity-[0.06] group-hover:-translate-x-3 transition-all duration-700 pointer-events-none">
                             <ShieldCheck className="w-64 h-64 text-gray-900" />

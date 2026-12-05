@@ -12,8 +12,12 @@ const {
 	title,
 	description = "SynVoke – Premium digital product studio. Enterprise backends, UI/UX engineering, and founders of Acuitix, the secure online exam platform.",
 	image = "/images/og-synvoke.jpg",
-	url = "https://synvokestudio.com",
+	// Each page's own address on synvoke.tech (site is set in astro.config.mjs)
+	url = new URL(Astro.url.pathname, Astro.site ?? "https://synvoke.tech").href,
 } = Astro.props;
+
+// Social previews need a full URL for the image, not a relative path
+const imageUrl = new URL(image, Astro.site ?? "https://synvoke.tech").href;
 ---
 
 <!DOCTYPE html>
@@ -30,14 +34,14 @@ const {
 		<meta property="og:url" content={url} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={image} />
+		<meta property="og:image" content={imageUrl} />
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
 		<meta property="twitter:url" content={url} />
 		<meta property="twitter:title" content={title} />
 		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={image} />
+		<meta property="twitter:image" content={imageUrl} />
 
 		<!-- Canonical Link -->
 		<link rel="canonical" href={url} />

@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import ProductShowcase from "../components/ProductShowcase";
+import Contact from "../components/Contact";
+import "../styles/global.css";
+---
+
+<Layout
+    title="Products | SynVoke"
+    description="Acuitix by SynVoke: a secure online exam portal with exam creation, proctored sessions, real-time delivery and results analytics."
+>
+    <Navbar client:load />
+    <main class="min-h-screen bg-gray-50">
+        <ProductShowcase client:load />
+    </main>
+    <Contact client:visible />
+</Layout>

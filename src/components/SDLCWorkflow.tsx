@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { TiltCard, Spotlight } from './effects/CardEffects';
 import { Code2, PenTool, TestTube2, Cpu, Search, Terminal, LayoutDashboard } from 'lucide-react';
 
 const phases = [
@@ -198,16 +199,29 @@ export default function SDLCWorkflow() {
                                     </div>
 
                                     {/* Visual Mockup Content */}
-                                    <div className="flex-1 w-full perspective-1000 pl-16 md:pl-0">
-                                        <motion.div
-                                            whileHover={{ scale: 1.05, rotateY: isEven ? -10 : 10, rotateX: 5 }}
+                                    {/* Swings in from its side as it enters the screen */}
+                                    <motion.div
+                                        initial={{ opacity: 0, rotateY: isEven ? 25 : -25, x: isEven ? 60 : -60 }}
+                                        whileInView={{ opacity: 1, rotateY: 0, x: 0 }}
+                                        viewport={{ once: true, margin: "-100px" }}
+                                        transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                                        style={{ transformPerspective: 1200 }}
+                                        className="flex-1 w-full pl-16 md:pl-0"
+                                    >
+                                        {/* Tilts toward the cursor, with a glare that follows it */}
+                                        <TiltCard
+                                            max={10}
+                                            whileHover={{ scale: 1.03 }}
                                             transition={{ type: "spring", stiffness: 300, damping: 20 }}
                                             className="relative group"
                                         >
                                             <div className={`absolute -inset-1 bg-gradient-to-tr ${phase.accent} rounded-[2rem] blur-xl opacity-20 group-hover:opacity-50 transition-opacity duration-700`} />
                                             {phase.visual}
-                                        </motion.div>
-                                    </div>
+                                            <div className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden z-10">
+                                                <Spotlight color="rgba(255, 255, 255, 0.10)" size={350} />
+                                            </div>
+                                        </TiltCard>
+                                    </motion.div>
 
                                 </motion.div>
                             );
